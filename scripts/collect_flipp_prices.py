@@ -263,7 +263,7 @@ def is_grocery(item):
     return any(s in merchant for s in GROCERY_STORES)
 
 # ── Price extraction ───────────────────────────────────────────────────────────
-def extract_price_per_kg(item, unit_hint, cut_key=None):
+def extract_price_per_kg(item, unit_hint, cut_key=None, query=None):
     """
     Returns (price_per_kg, raw_price, raw_unit) or (None, None, None).
     Handles $/kg, $/100g, $/lb price formats found in Flipp data.
@@ -296,16 +296,27 @@ def extract_price_per_kg(item, unit_hint, cut_key=None):
         # ── OR-combo items (e.g. "Lean Ground Pork 450 g or Carver's Choice Bacon
         # 375 g") list two unrelated products, each with its own weight. Taking the
         # first weight in the text grabs whichever product happens to be named
-        # first, not the one we're actually tracking. If this is an OR-combo and we
-        # know our cut's keyword, narrow the search to the text segment naming it.
+        # first, not the one we're actually tracking. If this is an OR-combo, narrow
+        # the search to the text segment naming the product we're actually after —
+        # using the ACTUAL search query that found this item (not cut_key's first
+        # word, which can diverge from the product name, e.g. cut_key
+        # "lettuce_romaine" vs. the item text only ever saying "romaine", never
+        # "lettuce" — that mismatch let a romaine lettuce row grab an onion bag's
+        # weight from the other half of an onions-or-romaine-hearts combo).
         search_text = all_text
-        if cut_key and re.search(r'\bor\b', all_text):
-            keyword = cut_key.split('_')[0]
-            # split on " or " and keep only the segment(s) mentioning our keyword
-            segments = re.split(r'\bor\b', all_text)
-            matching = [s for s in segments if keyword in s]
-            if matching:
-                search_text = ' '.join(matching)
+        if re.search(r'\bor\b', all_text):
+            keyword = None
+            if query:
+                qwords = [w for w in re.findall(r'[a-z]+', query.lower()) if len(w) >= 4]
+                keyword = next((w for w in qwords if w in all_text), None)
+            if not keyword and cut_key:
+                keyword = cut_key.split('_')[0]
+            if keyword:
+                # split on " or " and keep only the segment(s) mentioning our keyword
+                segments = re.split(r'\bor\b', all_text)
+                matching = [s for s in segments if keyword in s]
+                if matching:
+                    search_text = ' '.join(matching)
 
         pkg_kg_m = re.search(r'(\d+(?:\.\d+)?)\s*kg\b', search_text)
         pkg_g_m  = re.search(r'(\d+)\s*g\b', search_text)   # e.g. 300g, 375g, 500g
@@ -455,7 +466,7 @@ def main():
                         continue
                     seen_items.add(dedup_key)
 
-                    price_kg, raw_price, raw_unit = extract_price_per_kg(item, unit_hint, cut_key=key)
+                    price_kg, raw_price, raw_unit = extract_price_per_kg(item, unit_hint, cut_key=key, query=query)
                     if price_kg is None:
                         continue
 

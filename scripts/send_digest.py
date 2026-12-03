@@ -183,7 +183,7 @@ def get_category_multiplier(cut_key):
         print(f'  [scoring] No category match for {cut_key!r} — using default multiplier 1.0')
     return best
 
-def score_deals(statcan, flipp, baselines=None, limit=10):
+def score_deals(statcan, flipp, baselines=None, limit=10, min_pct=-15):
     """
     Read flipp_history.csv, find rows from the last 7 days,
     compare each price_per_kg to the StatCan or Flipp average,
@@ -580,8 +580,9 @@ def score_deals(statcan, flipp, baselines=None, limit=10):
                                  'note': f'{pct:.0f}% below avg — possible unit mismatch'})
                 continue
 
-            # Only include genuine deals (15%+ below average)
-            if pct < -15:
+            # Only include genuine deals (15%+ below average, unless a lower
+            # bar was explicitly requested to backfill a thin week)
+            if pct < min_pct:
                 cat_mult     = get_category_multiplier(key)
                 dollar_impact = math.log(max(avg, 1))
                 w_score      = abs(pct) * cat_mult * dollar_impact
@@ -1315,6 +1316,19 @@ def main():
         deals, rejected = score_deals(statcan, flipp, baselines=baselines, limit=50)
     else:
         deals, rejected = score_deals(statcan, flipp, baselines=baselines, limit=20)
+        # Thin week: not enough genuine (15%+) deals for a full paid top 20.
+        # Backfill with the next-best near-misses (still real discounts, just
+        # under the usual bar) rather than padding with weak/irrelevant items.
+        if len(deals) < 20:
+            deals_extended, _ = score_deals(statcan, flipp, baselines=baselines, limit=50, min_pct=-10)
+            existing_keys = {d['key'] for d in deals}
+            for d in deals_extended:
+                if len(deals) >= 20:
+                    break
+                if d['key'] not in existing_keys:
+                    print(f"  [backfill] Adding near-miss for paid top 20: {d['name']} @ {d['store']} ({d['pct']:+.1f}%)")
+                    deals.append(d)
+                    existing_keys.add(d['key'])
 
     print(f"Deals found: {len(deals)}")
     for d in deals:
