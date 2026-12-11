@@ -293,6 +293,17 @@ def extract_price_per_kg(item, unit_hint, cut_key=None, query=None):
     # Must check BEFORE the generic /lb detection, because "10 LB BAG" contains
     # \blb\b but the $X is the total bag price, not a per-lb rate.
     if unit_hint == 'pkg':
+        # Milk is sold by volume (2L), never by weight, so the generic gram/kg/lb
+        # weight search below is the wrong tool entirely — it has no "L" pattern
+        # to match, and milk is near-always advertised as an OR-combo with some
+        # other product that DOES have a gram weight ("Milk 2 L or Cream Cheese
+        # 340 g"), so the weight search was silently grabbing the OTHER product's
+        # weight every single time (confirmed: 100% of this cut's history was
+        # mis-parsed this way). The query match guarantees "2 L"/"2l" is this
+        # item's own size, so just treat it as a fixed 2L unit directly.
+        if cut_key == 'milk_2l':
+            return round(price, 2), price, 'bag_2L'
+
         # ── OR-combo items (e.g. "Lean Ground Pork 450 g or Carver's Choice Bacon
         # 375 g") list two unrelated products, each with its own weight. Taking the
         # first weight in the text grabs whichever product happens to be named

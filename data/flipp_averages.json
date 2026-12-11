@@ -1,5 +1,5 @@
 {
-  "computed_on": "2026-12-08",
+  "computed_on": "2026-12-10",
   "cuts": {
     "asparagus": {
       "name": "Asparagus",
@@ -19,26 +19,26 @@
     },
     "beef_blade_roast": {
       "name": "Beef blade roast",
-      "avg": 25.55,
+      "avg": 25.69,
       "lo": 6.77,
       "hi": 37.48,
-      "observations": 329,
+      "observations": 335,
       "source": "flipp_historical"
     },
     "beef_brisket": {
       "name": "Beef brisket",
-      "avg": 27.63,
+      "avg": 27.81,
       "lo": 13.21,
       "hi": 55.12,
-      "observations": 187,
+      "observations": 188,
       "source": "flipp_historical"
     },
     "beef_ground_extra_lean": {
       "name": "Ground beef (extra lean)",
-      "avg": 18.08,
+      "avg": 18.12,
       "lo": 8.99,
       "hi": 22.02,
-      "observations": 189,
+      "observations": 190,
       "source": "flipp_historical"
     },
     "beef_ground_lean": {
@@ -46,55 +46,55 @@
       "avg": 17.31,
       "lo": 5.44,
       "hi": 30.84,
-      "observations": 442,
+      "observations": 444,
       "source": "flipp_historical"
     },
     "beef_ground_medium": {
       "name": "Ground beef (medium)",
-      "avg": 18.01,
+      "avg": 18.02,
       "lo": 4.99,
       "hi": 30.86,
-      "observations": 458,
+      "observations": 460,
       "source": "flipp_historical"
     },
     "beef_ground_regular": {
       "name": "Ground beef (regular)",
-      "avg": 17.52,
+      "avg": 17.51,
       "lo": 4.99,
       "hi": 30.86,
-      "observations": 863,
+      "observations": 868,
       "source": "flipp_historical"
     },
     "beef_inside_round": {
       "name": "Beef inside round roast",
-      "avg": 20.35,
+      "avg": 20.31,
       "lo": 11.5,
       "hi": 28.64,
-      "observations": 142,
+      "observations": 143,
       "source": "flipp_historical"
     },
     "beef_sirloin": {
       "name": "Beef top sirloin",
-      "avg": 33.28,
+      "avg": 33.3,
       "lo": 7.98,
-      "hi": 46.3,
-      "observations": 460,
+      "hi": 48.02,
+      "observations": 464,
       "source": "flipp_historical"
     },
     "beef_stewing": {
       "name": "Beef stewing cubes",
-      "avg": 24.16,
+      "avg": 24.15,
       "lo": 6.87,
       "hi": 44.07,
-      "observations": 294,
+      "observations": 296,
       "source": "flipp_historical"
     },
     "beef_striploin": {
       "name": "Beef striploin / NY strip",
-      "avg": 42.99,
+      "avg": 43.02,
       "lo": 12.88,
       "hi": 72.75,
-      "observations": 494,
+      "observations": 496,
       "source": "flipp_historical"
     },
     "carrots_bag": {
@@ -102,47 +102,47 @@
       "avg": 2.0,
       "lo": 0.66,
       "hi": 5.87,
-      "observations": 280,
+      "observations": 281,
       "source": "flipp_historical"
     },
     "chicken_breast": {
       "name": "Chicken breast (boneless, skinless)",
-      "avg": 15.19,
+      "avg": 15.2,
       "lo": 3.77,
       "hi": 89.9,
-      "observations": 1058,
+      "observations": 1064,
       "source": "flipp_historical"
     },
     "chicken_drumsticks": {
       "name": "Chicken drumsticks",
-      "avg": 8.42,
+      "avg": 8.41,
       "lo": 1.97,
       "hi": 39.68,
-      "observations": 1390,
+      "observations": 1398,
       "source": "flipp_historical"
     },
     "chicken_ground": {
       "name": "Ground chicken",
-      "avg": 12.26,
-      "lo": 9.0,
+      "avg": 12.04,
+      "lo": 8.62,
       "hi": 17.64,
-      "observations": 34,
+      "observations": 36,
       "source": "flipp_historical"
     },
     "chicken_thigh_bonein": {
       "name": "Chicken thighs (bone-in)",
-      "avg": 13.3,
+      "avg": 13.31,
       "lo": 4.39,
       "hi": 30.84,
-      "observations": 720,
+      "observations": 725,
       "source": "flipp_historical"
     },
     "chicken_thigh_boneless": {
       "name": "Chicken thighs (boneless)",
-      "avg": 16.83,
+      "avg": 16.82,
       "lo": 5.99,
       "hi": 55.12,
-      "observations": 324,
+      "observations": 327,
       "source": "flipp_historical"
     },
     "chicken_whole": {
@@ -150,7 +150,7 @@
       "avg": 10.85,
       "lo": 2.88,
       "hi": 16.51,
-      "observations": 738,
+      "observations": 742,
       "source": "flipp_historical"
     },
     "chicken_wings": {
@@ -158,23 +158,23 @@
       "avg": 12.86,
       "lo": 3.29,
       "hi": 30.86,
-      "observations": 665,
+      "observations": 671,
       "source": "flipp_historical"
     },
     "cod": {
       "name": "Cod fillets",
-      "avg": 27.93,
+      "avg": 27.98,
       "lo": 13.99,
-      "hi": 37.46,
-      "observations": 145,
+      "hi": 72.73,
+      "observations": 146,
       "source": "flipp_historical"
     },
     "grapes": {
       "name": "Grapes",
-      "avg": 8.69,
+      "avg": 8.7,
       "lo": 1.97,
       "hi": 39.9,
-      "observations": 1952,
+      "observations": 1972,
       "source": "flipp_historical"
     },
     "lamb_chops": {
@@ -187,10 +187,10 @@
     },
     "lamb_leg": {
       "name": "Leg of lamb",
-      "avg": 23.09,
+      "avg": 22.94,
       "lo": 5.99,
       "hi": 33.07,
-      "observations": 254,
+      "observations": 260,
       "source": "flipp_historical"
     },
     "lettuce_romaine": {
@@ -211,34 +211,34 @@
     },
     "pork_back_ribs": {
       "name": "Pork back ribs",
-      "avg": 12.68,
+      "avg": 12.67,
       "lo": 4.44,
       "hi": 26.43,
-      "observations": 401,
+      "observations": 403,
       "source": "flipp_historical"
     },
     "pork_belly": {
       "name": "Pork belly",
-      "avg": 13.06,
+      "avg": 13.08,
       "lo": 4.39,
       "hi": 35.25,
-      "observations": 514,
+      "observations": 516,
       "source": "flipp_historical"
     },
     "pork_chop_boneless": {
       "name": "Pork chops (boneless)",
-      "avg": 9.34,
+      "avg": 9.39,
       "lo": 2.99,
-      "hi": 15.43,
-      "observations": 383,
+      "hi": 28.64,
+      "observations": 388,
       "source": "flipp_historical"
     },
     "pork_ground": {
       "name": "Ground pork",
-      "avg": 9.35,
+      "avg": 9.39,
       "lo": 2.84,
       "hi": 19.82,
-      "observations": 267,
+      "observations": 271,
       "source": "flipp_historical"
     },
     "pork_shoulder": {
@@ -246,7 +246,7 @@
       "avg": 8.2,
       "lo": 1.97,
       "hi": 22.05,
-      "observations": 366,
+      "observations": 368,
       "source": "flipp_historical"
     },
     "pork_side_ribs": {
@@ -259,18 +259,18 @@
     },
     "pork_tenderloin": {
       "name": "Pork tenderloin",
-      "avg": 9.89,
+      "avg": 9.9,
       "lo": 2.99,
       "hi": 39.66,
-      "observations": 480,
+      "observations": 484,
       "source": "flipp_historical"
     },
     "salmon_fillet": {
       "name": "Salmon fillets",
-      "avg": 26.48,
+      "avg": 26.55,
       "lo": 8.53,
       "hi": 48.48,
-      "observations": 989,
+      "observations": 999,
       "source": "flipp_historical"
     },
     "salmon_whole": {
@@ -283,10 +283,10 @@
     },
     "shrimp": {
       "name": "Shrimp (300g)",
-      "avg": 25.15,
+      "avg": 25.16,
       "lo": 3.5,
       "hi": 86.6,
-      "observations": 2177,
+      "observations": 2192,
       "source": "flipp_historical"
     },
     "sweet_potato": {
@@ -294,31 +294,31 @@
       "avg": 4.7,
       "lo": 1.49,
       "hi": 35.01,
-      "observations": 1101,
+      "observations": 1122,
       "source": "flipp_historical"
     },
     "tilapia": {
       "name": "Tilapia",
-      "avg": 15.97,
+      "avg": 16.03,
       "lo": 3.0,
       "hi": 24.25,
-      "observations": 583,
+      "observations": 587,
       "source": "flipp_historical"
     },
     "tomatoes": {
       "name": "Tomatoes (loose)",
-      "avg": 5.47,
+      "avg": 5.48,
       "lo": 1.29,
       "hi": 33.05,
-      "observations": 1086,
+      "observations": 1088,
       "source": "flipp_historical"
     },
     "tuna_steak": {
       "name": "Tuna steak",
-      "avg": 25.94,
+      "avg": 26.15,
       "lo": 2.73,
       "hi": 30.86,
-      "observations": 85,
+      "observations": 88,
       "source": "flipp_historical"
     },
     "zucchini": {
@@ -326,7 +326,7 @@
       "avg": 4.72,
       "lo": 1.77,
       "hi": 17.61,
-      "observations": 635,
+      "observations": 636,
       "source": "flipp_historical"
     },
     "apples_bag": {
@@ -350,23 +350,23 @@
       "avg": 5.35,
       "lo": 1.1,
       "hi": 21.51,
-      "observations": 507,
+      "observations": 508,
       "source": "flipp_historical"
     },
     "limes": {
       "name": "Limes",
-      "avg": 6.52,
+      "avg": 6.55,
       "lo": 1.52,
-      "hi": 22.9,
-      "observations": 309,
+      "hi": 23.47,
+      "observations": 313,
       "source": "flipp_historical"
     },
     "mango": {
       "name": "Mangoes",
-      "avg": 10.42,
+      "avg": 10.46,
       "lo": 1.9,
       "hi": 106.67,
-      "observations": 410,
+      "observations": 412,
       "source": "flipp_historical"
     },
     "onions_bag": {
@@ -374,15 +374,15 @@
       "avg": 2.3,
       "lo": 0.65,
       "hi": 10.57,
-      "observations": 573,
+      "observations": 580,
       "source": "flipp_historical"
     },
     "potatoes_bag": {
       "name": "Potatoes (bag)",
-      "avg": 10.96,
+      "avg": 10.9,
       "lo": 0.55,
       "hi": 88.55,
-      "observations": 3349,
+      "observations": 3377,
       "source": "flipp_historical"
     },
     "cucumber": {
@@ -414,7 +414,7 @@
       "avg": 8.35,
       "lo": 2.49,
       "hi": 28.64,
-      "observations": 886,
+      "observations": 896,
       "source": "flipp_historical"
     },
     "strawberries": {
@@ -427,10 +427,10 @@
     },
     "turkey_breast": {
       "name": "Turkey breast",
-      "avg": 31.71,
+      "avg": 31.86,
       "lo": 16.66,
       "hi": 181.0,
-      "observations": 277,
+      "observations": 280,
       "source": "flipp_historical"
     },
     "beef_ribeye": {
@@ -451,18 +451,18 @@
     },
     "beef_tenderloin": {
       "name": "Beef tenderloin",
-      "avg": 46.66,
+      "avg": 46.07,
       "lo": 19.99,
       "hi": 114.62,
-      "observations": 58,
+      "observations": 60,
       "source": "flipp_historical"
     },
     "veal_cutlets": {
       "name": "Veal cutlets",
-      "avg": 29.42,
+      "avg": 29.5,
       "lo": 4.88,
       "hi": 66.12,
-      "observations": 347,
+      "observations": 349,
       "source": "flipp_historical"
     },
     "bagels": {
@@ -475,18 +475,18 @@
     },
     "bread_whole_wheat": {
       "name": "Whole wheat bread",
-      "avg": 5.28,
+      "avg": 5.27,
       "lo": 2.96,
       "hi": 90.42,
-      "observations": 331,
+      "observations": 335,
       "source": "flipp_historical"
     },
     "butter_454g": {
       "name": "Butter (454g)",
-      "avg": 13.45,
+      "avg": 13.47,
       "lo": 6.59,
-      "hi": 26.43,
-      "observations": 665,
+      "hi": 61.86,
+      "observations": 673,
       "source": "flipp_historical"
     },
     "celery": {
@@ -499,58 +499,58 @@
     },
     "coffee_ground_300g": {
       "name": "Ground coffee (300g)",
-      "avg": 42.07,
+      "avg": 42.05,
       "lo": 17.77,
       "hi": 65.61,
-      "observations": 291,
+      "observations": 292,
       "source": "flipp_historical"
     },
     "cream_cheese": {
       "name": "Cream cheese",
-      "avg": 18.13,
+      "avg": 18.11,
       "lo": 3.51,
       "hi": 63.92,
-      "observations": 974,
+      "observations": 984,
       "source": "flipp_historical"
     },
     "mushrooms": {
       "name": "Mushrooms",
-      "avg": 10.76,
+      "avg": 10.81,
       "lo": 1.83,
       "hi": 78.09,
-      "observations": 490,
+      "observations": 502,
       "source": "flipp_historical"
     },
     "pasta_500g": {
       "name": "Pasta (500g)",
-      "avg": 6.21,
+      "avg": 6.24,
       "lo": 3.98,
       "hi": 18.0,
-      "observations": 151,
+      "observations": 155,
       "source": "flipp_historical"
     },
     "pork_ham": {
       "name": "Ham roast",
-      "avg": 14.36,
+      "avg": 14.37,
       "lo": 13.22,
       "hi": 42.9,
-      "observations": 99,
+      "observations": 100,
       "source": "flipp_historical"
     },
     "sausage_500g": {
       "name": "Pork sausage (500g)",
-      "avg": 12.95,
+      "avg": 12.96,
       "lo": 7.0,
       "hi": 28.0,
-      "observations": 422,
+      "observations": 426,
       "source": "flipp_historical"
     },
     "tortillas": {
       "name": "Tortillas",
-      "avg": 9.58,
+      "avg": 9.57,
       "lo": 3.39,
       "hi": 45.11,
-      "observations": 771,
+      "observations": 773,
       "source": "flipp_historical"
     },
     "turkey_whole": {
@@ -563,10 +563,10 @@
     },
     "yogurt_500g": {
       "name": "Yogurt (500g)",
-      "avg": 8.68,
+      "avg": 8.77,
       "lo": 3.25,
       "hi": 70.0,
-      "observations": 491,
+      "observations": 496,
       "source": "flipp_historical"
     },
     "beef_flank": {
@@ -587,10 +587,10 @@
     },
     "sour_cream": {
       "name": "Sour cream",
-      "avg": 9.21,
+      "avg": 9.23,
       "lo": 4.39,
       "hi": 41.18,
-      "observations": 170,
+      "observations": 172,
       "source": "flipp_historical"
     },
     "english_muffins": {
@@ -611,18 +611,18 @@
     },
     "blueberries": {
       "name": "Blueberries",
-      "avg": 16.72,
+      "avg": 16.73,
       "lo": 2.57,
       "hi": 41.9,
-      "observations": 340,
+      "observations": 342,
       "source": "flipp_historical"
     },
     "bacon_500g": {
       "name": "Bacon",
-      "avg": 18.26,
+      "avg": 18.33,
       "lo": 7.39,
       "hi": 61.54,
-      "observations": 324,
+      "observations": 325,
       "source": "flipp_historical"
     },
     "chicken_breast_bonein": {
@@ -649,14 +649,6 @@
       "observations": 51,
       "source": "flipp_historical"
     },
-    "milk_2l": {
-      "name": "Milk (2L)",
-      "avg": 14.64,
-      "lo": 8.45,
-      "hi": 59.8,
-      "observations": 14,
-      "source": "flipp_historical"
-    },
     "canned_tuna_170g": {
       "name": "Canned tuna (170g)",
       "avg": 17.93,
@@ -667,10 +659,10 @@
     },
     "cottage_cheese": {
       "name": "Cottage cheese",
-      "avg": 16.57,
+      "avg": 16.59,
       "lo": 6.98,
       "hi": 17.5,
-      "observations": 176,
+      "observations": 179,
       "source": "flipp_historical"
     },
     "cauliflower": {
@@ -707,10 +699,10 @@
     },
     "olive_oil_1l": {
       "name": "Olive oil (1L)",
-      "avg": 47.82,
+      "avg": 50.97,
       "lo": 6.0,
       "hi": 115.23,
-      "observations": 90,
+      "observations": 94,
       "source": "flipp_historical"
     },
     "cheese_block_500g": {
@@ -723,10 +715,10 @@
     },
     "heavy_cream": {
       "name": "Heavy cream",
-      "avg": 18.55,
+      "avg": 18.56,
       "lo": 12.8,
       "hi": 31.96,
-      "observations": 101,
+      "observations": 102,
       "source": "flipp_historical"
     },
     "peanut_butter_1kg": {
@@ -750,15 +742,15 @@
       "avg": 10.55,
       "lo": 2.88,
       "hi": 22.02,
-      "observations": 309,
+      "observations": 315,
       "source": "flipp_historical"
     },
     "raspberries": {
       "name": "Raspberries",
-      "avg": 21.63,
+      "avg": 21.64,
       "lo": 9.88,
       "hi": 35.24,
-      "observations": 312,
+      "observations": 314,
       "source": "flipp_historical"
     },
     "peaches": {
@@ -779,26 +771,26 @@
     },
     "plums": {
       "name": "Plums",
-      "avg": 13.19,
+      "avg": 13.21,
       "lo": 3.99,
-      "hi": 17.64,
-      "observations": 332,
+      "hi": 33.05,
+      "observations": 333,
       "source": "flipp_historical"
     },
     "green_beans": {
       "name": "Green beans",
-      "avg": 5.72,
+      "avg": 5.73,
       "lo": 1.77,
       "hi": 11.0,
-      "observations": 211,
+      "observations": 212,
       "source": "flipp_historical"
     },
     "pears": {
       "name": "Pears",
-      "avg": 8.02,
+      "avg": 7.98,
       "lo": 1.94,
       "hi": 39.66,
-      "observations": 902,
+      "observations": 910,
       "source": "flipp_historical"
     },
     "kale": {
