@@ -304,30 +304,45 @@ def extract_price_per_kg(item, unit_hint, cut_key=None, query=None):
         if cut_key == 'milk_2l':
             return round(price, 2), price, 'bag_2L'
 
-        # ── OR-combo items (e.g. "Lean Ground Pork 450 g or Carver's Choice Bacon
-        # 375 g") list two unrelated products, each with its own weight. Taking the
-        # first weight in the text grabs whichever product happens to be named
-        # first, not the one we're actually tracking. If this is an OR-combo, narrow
-        # the search to the text segment naming the product we're actually after —
-        # using the ACTUAL search query that found this item (not cut_key's first
-        # word, which can diverge from the product name, e.g. cut_key
-        # "lettuce_romaine" vs. the item text only ever saying "romaine", never
-        # "lettuce" — that mismatch let a romaine lettuce row grab an onion bag's
-        # weight from the other half of an onions-or-romaine-hearts combo).
+        # ── Multi-product listings list two or more unrelated products in one
+        # string, each with its own size, but not always joined by the word "or"
+        # — e.g. "Romaine Hearts, 3 pk, LPC Creamer Potatoes, 680 g" uses commas,
+        # and romaine's own "3 pk" carries no weight at all. Taking the first
+        # weight anywhere in the text grabs whichever product happens to state
+        # one, not the one we're actually tracking (here, the potatoes' 680g).
+        # Split on BOTH "or" and commas, then re-merge any segment that's just a
+        # bare trailing quantity ("454 g", "3 pk") back onto the product name
+        # before it — that keeps genuine single items like "Butter, 454 g" as one
+        # segment, while leaving true multi-product combos split apart. Only
+        # accept a weight found within our own product's segment; a keyword with
+        # no weight in its own segment means we genuinely can't tell (return
+        # None) rather than borrow a weight from a different product.
+        keyword = None
+        if query:
+            qwords = [w for w in re.findall(r'[a-z]+', query.lower()) if len(w) >= 4]
+            keyword = next((w for w in qwords if w in all_text), None)
+        if not keyword and cut_key:
+            keyword = cut_key.split('_')[0]
+
         search_text = all_text
-        if re.search(r'\bor\b', all_text):
-            keyword = None
-            if query:
-                qwords = [w for w in re.findall(r'[a-z]+', query.lower()) if len(w) >= 4]
-                keyword = next((w for w in qwords if w in all_text), None)
-            if not keyword and cut_key:
-                keyword = cut_key.split('_')[0]
-            if keyword:
-                # split on " or " and keep only the segment(s) mentioning our keyword
-                segments = re.split(r'\bor\b', all_text)
-                matching = [s for s in segments if keyword in s]
-                if matching:
-                    search_text = ' '.join(matching)
+        if keyword:
+            raw_segments = re.split(r'\bor\b|,', all_text)
+            qty_only_re = re.compile(r"^\s*\d+(?:\.\d+)?\s*(?:g|kg|lb|lbs|pk|pack|ct|pcs|pieces)?\s*'?s?\s*$")
+            merged = []
+            for seg in raw_segments:
+                if merged and qty_only_re.match(seg):
+                    merged[-1] = merged[-1] + ' ' + seg
+                else:
+                    merged.append(seg)
+            matching = [s for s in merged if keyword in s]
+            if matching:
+                search_text = ' '.join(matching)
+            elif len(merged) > 1:
+                # Keyword wasn't literally findable in any one segment after
+                # merging (shouldn't normally happen, since `keyword` was
+                # confirmed present in all_text) — fall back to full text
+                # rather than silently return nothing.
+                search_text = all_text
 
         pkg_kg_m = re.search(r'(\d+(?:\.\d+)?)\s*kg\b', search_text)
         pkg_g_m  = re.search(r'(\d+)\s*g\b', search_text)   # e.g. 300g, 375g, 500g
