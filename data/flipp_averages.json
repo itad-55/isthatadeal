@@ -267,10 +267,10 @@
     },
     "salmon_fillet": {
       "name": "Salmon fillets",
-      "avg": 26.69,
+      "avg": 26.7,
       "lo": 8.53,
       "hi": 48.48,
-      "observations": 1052,
+      "observations": 1054,
       "source": "flipp_historical"
     },
     "salmon_whole": {
@@ -307,10 +307,10 @@
     },
     "tomatoes": {
       "name": "Tomatoes (loose)",
-      "avg": 5.51,
+      "avg": 5.52,
       "lo": 1.29,
       "hi": 33.05,
-      "observations": 1096,
+      "observations": 1097,
       "source": "flipp_historical"
     },
     "tuna_steak": {
@@ -459,10 +459,10 @@
     },
     "veal_cutlets": {
       "name": "Veal cutlets",
-      "avg": 29.56,
+      "avg": 29.68,
       "lo": 4.88,
       "hi": 66.12,
-      "observations": 363,
+      "observations": 366,
       "source": "flipp_historical"
     },
     "bagels": {
