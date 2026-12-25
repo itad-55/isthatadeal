@@ -373,7 +373,7 @@ def extract_price_per_kg(item, unit_hint, cut_key=None, query=None):
     # name/desc) since Flipp commonly puts this in post_price_text/pre_price_text.
     # If the text says $Y/kg and Y is between 1.8x and 2.5x of the listed price,
     # the listed price is almost certainly per-lb.
-    embedded_kg = re.search(r'(\d+(?:\.\d+)?)\s*/\s*kg', all_text)
+    embedded_kg = re.search(r'(\d+(?:\.\d+)?)\s*/?\s*kg', all_text)
     if embedded_kg:
         embedded_val = float(embedded_kg.group(1))
         ratio = embedded_val / price if price > 0 else 0

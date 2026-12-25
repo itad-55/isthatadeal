@@ -1,6 +1,6 @@
 {
   "force_include": [],
-  "force_exclude": [],
+  "force_exclude": ["chicken_whole"],
   "force_positions": {},
   "force_names": {},
   "origin_tags": {}
