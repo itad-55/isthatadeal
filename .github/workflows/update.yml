@@ -21,7 +21,7 @@ jobs:
       - name: Build site files
         run: python3 scripts/build_site.py
       - name: Build digest draft (manual runs only)
-        if: false # temporarily disabled to retry SFTP deploy without creating another duplicate draft pair
+        if: github.event_name == 'workflow_dispatch'
         run: python3 scripts/send_digest.py
         env:
           MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
