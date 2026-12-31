@@ -743,13 +743,27 @@ def score_deals(statcan, flipp, baselines=None, limit=10, min_pct=-15):
                 if len(ranked) >= limit:
                     break
         if _positions:
+            # Build the final order in one pass instead of repositioning items one at
+            # a time: sequential remove+insert cascades and corrupts the order once
+            # more than one position is pinned at a time, since each move shifts the
+            # indices every later move depends on.
+            slots = {}
             for pos_str, cut_key in _positions.items():
                 pos = int(pos_str) - 1
                 item = next((d for d in ranked if d['key'] == cut_key), None)
-                if item and 0 <= pos <= len(ranked):
-                    ranked.remove(item)
-                    ranked.insert(pos, item)
-                    print(f"  [overrides] Positioned: {item['name']} at #{pos + 1}")
+                if item and 0 <= pos < len(ranked):
+                    slots[pos] = item
+            if slots:
+                remaining = [d for d in ranked if d not in slots.values()]
+                new_ranked = []
+                for i in range(len(ranked)):
+                    if i in slots:
+                        new_ranked.append(slots[i])
+                    else:
+                        new_ranked.append(remaining.pop(0))
+                ranked = new_ranked
+                for pos in sorted(slots):
+                    print(f"  [overrides] Positioned: {slots[pos]['name']} at #{pos + 1}")
         _force_names = _ov.get('force_names', {})
         for d in ranked:
             if d['key'] in _force_names:
