@@ -270,7 +270,7 @@
       "avg": 26.74,
       "lo": 8.53,
       "hi": 48.48,
-      "observations": 1146,
+      "observations": 1147,
       "source": "flipp_historical"
     },
     "salmon_whole": {
@@ -294,7 +294,7 @@
       "avg": 4.85,
       "lo": 1.49,
       "hi": 35.01,
-      "observations": 1364,
+      "observations": 1365,
       "source": "flipp_historical"
     },
     "tilapia": {
@@ -742,7 +742,7 @@
       "avg": 11.33,
       "lo": 2.88,
       "hi": 22.02,
-      "observations": 454,
+      "observations": 455,
       "source": "flipp_historical"
     },
     "raspberries": {
